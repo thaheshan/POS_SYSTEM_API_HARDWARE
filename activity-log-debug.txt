@@ -166,3 +166,10 @@ SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
 SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
 SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
 SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
+SUCCESS: Logged OPEN_CASH_DRAWER for thaheshan User
