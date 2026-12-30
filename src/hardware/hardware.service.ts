@@ -1,9 +1,20 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
+
+const POWERSHELL_EXE =
+  process.platform === 'win32'
+    ? path.join(
+        process.env.SystemRoot || 'C:\\Windows',
+        'System32',
+        'WindowsPowerShell',
+        'v1.0',
+        'powershell.exe',
+      )
+    : 'powershell.exe';
 
 // ESC/POS Drawer Kick: ESC p Pin2 t1 t2
 const DRAWER_KICK_PIN2 = [0x1b, 0x70, 0x00, 0x19, 0xfa];
@@ -174,16 +185,21 @@ if ([RawDrawerHelper]::SendBytesToPrinter($printer.Name, $bytes)) {
       const psFile = path.join(os.tmpdir(), `drawer_${Date.now()}.ps1`);
       fs.writeFileSync(psFile, psScript);
 
-      exec(`powershell -NoProfile -ExecutionPolicy Bypass -File "${psFile}"`, (err, stdout) => {
-        try { fs.unlinkSync(psFile); } catch {}
-        try { fs.unlinkSync(tempFile); } catch {}
-        const output = (stdout || '').trim();
-        if (!err && output.startsWith('OK:')) {
-          resolve({ success: true, message: output.slice(3) });
-        } else {
-          resolve({ success: false, message: output || err?.message || 'Raw print failed' });
-        }
-      });
+      execFile(
+        POWERSHELL_EXE,
+        ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', psFile],
+        { windowsHide: true },
+        (err, stdout) => {
+          try { fs.unlinkSync(psFile); } catch {}
+          try { fs.unlinkSync(tempFile); } catch {}
+          const output = (stdout || '').trim();
+          if (!err && output.startsWith('OK:')) {
+            resolve({ success: true, message: output.slice(3) });
+          } else {
+            resolve({ success: false, message: output || err?.message || 'Raw print failed' });
+          }
+        },
+      );
     });
   }
 
